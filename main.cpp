@@ -5,6 +5,7 @@
 using namespace std;
 
 int main() {
+    const int NUM_SCORES = 5;
     string studentName = "";
     int studentCount = 0;
     double totalClassAverage = 0.0;
@@ -20,8 +21,8 @@ int main() {
 
         int scoreSum = 0;
 
-        // Read 5 valid scores for the current student
-        for (int i = 1; i <= 5; i++) {
+        // Read valid scores for the current student
+        for (int i = 1; i <= NUM_SCORES; i++) {
             int currentScore = 0;
 
             while (true) {
@@ -44,7 +45,7 @@ int main() {
         }
 
         // Calculate student average and determine letter grade
-        double studentAverage = scoreSum / 5.0;
+        double studentAverage = static_cast<double>(scoreSum) / NUM_SCORES;
         char letterGrade = 'F';
 
         if (studentAverage >= 90.0) {
